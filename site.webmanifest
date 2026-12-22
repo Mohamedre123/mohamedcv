@@ -1,0 +1,16 @@
+{
+  "name": "Mohamed Reda \u2014 Portfolio",
+  "short_name": "Mohamed Reda",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0e14",
+  "theme_color": "#0f0e14",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
