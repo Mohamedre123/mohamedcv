@@ -185,7 +185,7 @@ glassMat.uniforms.uT.value=now/1000;
 renderer.setRenderTarget(rt);renderer.render(scene,cam);
 renderer.setRenderTarget(null);renderer.render(glassScene,glassCam);}
 document.fonts.ready.then(()=>requestAnimationFrame(loop));
-addEventListener('wheel',e=>{if(detail.classList.contains('open'))return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;target+=d*.00042*(mobile()?2:1);},{passive:true});
+addEventListener('wheel',e=>{if(detail.classList.contains('open'))return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;target+=d*(mobile()?.00084:.00060);},{passive:true});
 let drag=null,moved=false;
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,t:target};moved=false;});
 addEventListener('pointermove',e=>{hover=-1;cards.forEach((c,idx)=>{const r=cardRect(c);if(Math.abs(e.clientX-r.x)<r.w/2&&e.clientY>r.top&&e.clientY<r.bot)hover=idx;});
