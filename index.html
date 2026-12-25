@@ -42,15 +42,15 @@
 }</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Reda","jobTitle":"AI Automation Engineer","logo":"logo.svg","description":"AI automation engineer building websites, online stores and growth systems. Founder of نُطق and RayLo."}</script>
 <style>
-:root{--bg:#0a0a0b;--ink:#f4f1ea;--mid:#8d8b86;--line:rgba(244,241,234,.14);--panel:rgba(16,16,19,.94)}
+:root{--bar:0px;--bg:#0a0a0b;--ink:#f4f1ea;--mid:#8d8b86;--line:rgba(244,241,234,.14);--panel:rgba(16,16,19,.94)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);scroll-behavior:auto}
-body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{background:var(--bg);scroll-behavior:auto;overscroll-behavior-y:none}
+body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;overscroll-behavior-y:none}
 body.lock{overflow:hidden}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #track{height:900vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(90% 60% at 50% 0%,rgba(244,241,234,.055),transparent 60%),var(--bg)}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:radial-gradient(90% 60% at 50% 0%,rgba(244,241,234,.055),transparent 60%),var(--bg)}
 .hl{position:absolute;left:0;right:0;font-weight:500;font-size:clamp(44px,7.4vw,142px);line-height:.98;letter-spacing:-.055em;white-space:nowrap;text-align:center;will-change:transform;z-index:1;pointer-events:none}
 #l1{top:calc(50% - 1.18em)}
 #l2{top:calc(50% + .22em)}
@@ -148,11 +148,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  #cap{top:34%}
  #l1 span{margin-right:8vw}#l2 span{margin-left:8vw}
  #cap{width:min(21em,78vw);font-size:9.5px}
- .bot{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));grid-template-columns:1fr auto;gap:14px}
+ .bot{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom) + var(--bar));grid-template-columns:1fr auto;gap:14px}
  .bot .mid{display:none}.bot p{max-width:19em;font-size:11px}
- #progress{left:16px;bottom:128px}
- #waBtn{right:16px;bottom:calc(82px + env(safe-area-inset-bottom));width:50px;height:50px}
- #waPop{right:16px;bottom:144px}
+ #progress{left:16px;bottom:calc(128px + var(--bar))}
+ #waBtn{right:16px;bottom:calc(82px + env(safe-area-inset-bottom) + var(--bar));width:50px;height:50px}
+ #waPop{right:16px;bottom:calc(144px + var(--bar))}
  .sheet{width:calc(100% - 20px);margin:10px auto;border-radius:20px;padding:20px}
  .projectList{grid-template-columns:1fr}
  .gal{grid-template-columns:1fr}
@@ -242,7 +242,7 @@ window.PROJECTS=[{"code":"E-COMMERCE","name":"Sneakers Store","desc":"Colourway-
 (function(){
 const P=window.PROJECTS,$=id=>document.getElementById(id);
 let current=0,lastFocus=null;
-window.__scrollToP=function(p){const t=$('track');window.scrollTo({top:p*(t.offsetHeight-innerHeight),behavior:'smooth'});};
+window.__scrollToP=function(p){const t=$('track'),vh=$('stage').clientHeight||innerHeight;window.scrollTo({top:p*(t.offsetHeight-vh),behavior:'smooth'});};
 function lock(v){document.body.classList.toggle('lock',v);}
 function openOverlay(id){lastFocus=document.activeElement;$(id).classList.add('open');lock(true);const b=$(id).querySelector('.closeBtn');if(b)b.focus();}
 function closeOverlay(id){$(id).classList.remove('open');if(!document.querySelector('.overlay.open'))lock(false);if(lastFocus)lastFocus.focus();}
@@ -265,8 +265,8 @@ $('menuProjects').onclick=()=>{closeOverlay('menuOverlay');window.__scrollToP(1)
 $('menuServices').onclick=()=>{closeOverlay('menuOverlay');$('waPop').classList.add('open');};
 $('viewWork').onclick=()=>window.__scrollToP(1);
 $('homeLogo').onclick=e=>{e.preventDefault();window.__scrollToP(0);};
-$('pageNext').onclick=()=>{const t=$('track'),max=t.offsetHeight-innerHeight;window.scrollTo({top:Math.min(max,scrollY+max*.18),behavior:'smooth'});};
-$('pagePrev').onclick=()=>{const t=$('track'),max=t.offsetHeight-innerHeight;window.scrollTo({top:Math.max(0,scrollY-max*.18),behavior:'smooth'});};
+$('pageNext').onclick=()=>{const t=$('track'),max=t.offsetHeight-($('stage').clientHeight||innerHeight);window.scrollTo({top:Math.min(max,scrollY+max*.18),behavior:'smooth'});};
+$('pagePrev').onclick=()=>{const t=$('track'),max=t.offsetHeight-($('stage').clientHeight||innerHeight);window.scrollTo({top:Math.max(0,scrollY-max*.18),behavior:'smooth'});};
 $('dNext').onclick=()=>window.__openProject(current+1);
 $('projectList').innerHTML=P.map((p,i)=>'<button data-i="'+i+'"><span>'+p.name+'</span><small>'+p.code+' ↗</small></button>').join('');
 document.querySelectorAll('#projectList button').forEach(b=>b.onclick=()=>window.__openProject(+b.dataset.i));
@@ -278,7 +278,7 @@ $('waBtn').onclick=()=>{$('waPop').classList.toggle('open');waLink();};
 $('waClose').onclick=()=>$('waPop').classList.remove('open');
 document.querySelectorAll('.waOpt').forEach(b=>b.onclick=()=>{document.querySelectorAll('.waOpt').forEach(x=>x.classList.remove('on'));b.classList.add('on');waService=b.dataset.s;waLink();});
 $('waMsg').oninput=waLink;waLink();
-setTimeout(()=>{if(!window.__ribbonReady){$('fallback').classList.add('show');$('track').style.height='100svh';}},4500);
+setTimeout(()=>{if(!window.__ribbonReady){$('fallback').classList.add('show');$('track').style.height='100lvh';}},4500);
 })();
 </script>
 
@@ -456,9 +456,12 @@ const cards=WORK.map((work,i)=>{
 
 /* layout: 4+3 desktop/tablet, 2+2+2+1 phone */
 const GZ=8;
-let W=1,H=1,asp=1,cols=4,rows=2,tanH=.3153;
+let W=1,H=1,asp=1,cols=4,rows=2,tanH=.3153,barPx=0;
+function setBar(){const vv=window.visualViewport;barPx=vv?clamp(document.documentElement.clientHeight-(vv.offsetTop+vv.height),0,220):0;document.documentElement.style.setProperty('--bar',barPx.toFixed(1)+'px');}
+if(window.visualViewport){visualViewport.addEventListener('resize',setBar);visualViewport.addEventListener('scroll',setBar);}
+addEventListener('orientationchange',()=>setTimeout(setBar,60));setBar();
 function resize(){
- const nw=innerWidth,nh=innerHeight;
+ setBar();const st=$('stage'),nw=st.clientWidth||innerWidth,nh=st.clientHeight||innerHeight;
  if(W>1&&nw===W&&Math.abs(nh-H)<140)return; /* browser bar show/hide: keep stable stage */
  W=nw;H=nh;asp=W/H;
  renderer.setPixelRatio(Math.min(devicePixelRatio,W<760?1.5:2));
@@ -471,22 +474,30 @@ function resize(){
 }
 addEventListener('resize',resize);resize();buildPath();
 function grid(i){
- const vh=2*GZ*tanH,vw=vh*asp,gw=vw*(cols===4?.86:.92),gap=gw*.017;
- const cw=(gw-gap*(cols-1))/cols,ch=cw/(CARD_W/CARD_H);
- const gapY=gap*(cols===2?3.4:1.7),gh=ch*rows+gapY*(rows-1);
+ const vh=2*GZ*tanH,vw=vh*asp,gw=vw*(cols===4?.86:.92);
+ let gap=gw*.017,cw=(gw-gap*(cols-1))/cols,ch=cw/(CARD_W/CARD_H);
+ let gapY=gap*(cols===2?3.4:1.7),gh=ch*rows+gapY*(rows-1),yOff=0;
+ if(cols===2){
+  /* phone: reserve header space above and footer/progress/WhatsApp space
+     below, shrink + recentre the grid inside what remains so the footer
+     never sits on the last project */
+  const topR=88,botR=150+barPx,avail=Math.max(280,H-topR-botR),ghPx=gh/vh*H;
+  if(ghPx>avail){const sc=avail/ghPx;cw*=sc;ch*=sc;gap*=sc;gapY*=sc;gh*=sc;}
+  yOff=((H/2-(topR+avail/2))/H)*vh;
+ }
  const r=Math.floor(i/cols),c=i%cols,count=Math.min(cols,cards.length-r*cols);
  const rowW=count*cw+(count-1)*gap;
- return{x:-rowW/2+cw/2+c*(cw+gap),y:gh/2-ch/2-r*(ch+gapY),w:cw,h:ch,vw,vh,c,r,count};
+ return{x:-rowW/2+cw/2+c*(cw+gap),y:gh/2-ch/2-r*(ch+gapY)+yOff,w:cw,h:ch,vw,vh,c,r,count};
 }
 
 /* one scroll progress drives everything */
 let target=0,p=0;
-const readScroll=()=>{const t=$('track');target=clamp(scrollY/Math.max(1,t.offsetHeight-innerHeight));};
+const readScroll=()=>{const t=$('track');target=clamp(scrollY/Math.max(1,t.offsetHeight-$('stage').clientHeight));};
 addEventListener('scroll',readScroll,{passive:true});readScroll();
 const q=new URLSearchParams(location.search);
 if(q.has('p')){
  const v=clamp(parseFloat(q.get('p'))||0),t=$('track');
- scrollTo(0,v*(t.offsetHeight-innerHeight));target=p=v;
+ scrollTo(0,v*(t.offsetHeight-$('stage').clientHeight));target=p=v;
 }
 if(q.has('open'))setTimeout(()=>window.__openProject(clamp(parseInt(q.get('open'))||0,0,6)),700);
 
